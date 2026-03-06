@@ -1,0 +1,133 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+
+<div class="banner-slider-wrapperk">
+
+  <div class="product-sliderk">
+    <div class="product_card_sliderk">
+      <a href="#">
+        <img src="https://wingreensworld.com/cdn/shop/files/PremiumVegMayo__450g__Front_1_copy.jpg?v=1756382240">
+      </a>
+    </div>
+
+    <div class="product_card_sliderk">
+      <a href="#">
+        <img src="https://wingreensworld.com/cdn/shop/files/PremiumVegMayo__450g__Front_1_copy.jpg?v=1756382240">
+      </a>
+    </div>
+
+    <div class="product_card_sliderk">
+      <a href="#">
+        <img src="https://wingreensworld.com/cdn/shop/files/PremiumVegMayo__450g__Front_1_copy.jpg?v=1756382240">
+      </a>
+    </div>
+
+    <div class="product_card_sliderk">
+      <a href="#">
+        <img src="https://wingreensworld.com/cdn/shop/files/PremiumVegMayo__450g__Front_1_copy.jpg?v=1756382240">
+      </a>
+    </div>
+  </div>
+
+</div>
+<style>
+
+.banner-slider-wrapperk {
+  position: relative;
+  width: 100%;
+}
+
+.product-sliderk {
+  width: 100%;
+  padding: 20px 0;
+}
+
+.product_card_sliderk {
+  width: 110px;
+  margin: 0 10px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border 0.3s;
+}
+
+.product_card_sliderk img {
+  width: 100%;
+  display: block;
+}
+
+.product_card_sliderk.slick-center {
+  border-color: #000;
+}
+
+/* Arrow base */
+.product-sliderk .slick-arrow {
+  height: 60px;
+  width: 60px;
+  background: black;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+/* Remove default icon */
+
+/* Prev button */
+.product-sliderk .slick-prev,.product-sliderk .slick-next{
+  position:absolute;
+}
+
+.product-sliderk .slick-prev {
+  left: 7%;
+  top: 95%;
+}
+
+/* Next button */
+.product-sliderk .slick-next {
+  right: 7%;
+  top: 95%;
+}
+
+@media (max-width: 768px) {
+  .product_card_sliderk {
+    width: 90px;
+  }
+  .product-sliderk .slick-arrow{
+   height:40px;
+   width:40px;
+  }
+
+}
+
+</style>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+<script>
+$(document).ready(function () {
+  $('.product-sliderk').slick({
+    centerMode: true,
+    centerPadding: '60px',
+    slidesToShow: 3,
+    arrows: true,
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          arrows: true,
+          centerMode: true,
+          centerPadding: '80px',
+          slidesToShow: 3
+        }
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          arrows: true,
+          centerMode: true,
+          centerPadding: '95px',
+          slidesToShow: 1
+        }
+      }
+    ]
+  });
+});
+</script>

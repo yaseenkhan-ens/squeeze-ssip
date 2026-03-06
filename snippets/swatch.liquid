@@ -1,0 +1,105 @@
+{% comment %}
+  Renders a swatch component.
+  Accepts:
+  - swatch: {Object} a swatch object
+  - shape: {String} swatch shape. Accepts 'square', defaults to circle.
+
+  Usage:
+  {% render 'swatch',
+    swatch: value.swatch
+    shape: 'square'
+  %}
+{% endcomment %}
+
+
+{%- liquid  
+
+  assign matched_variant = null
+   for variant in product.variants
+    if variant.options contains value
+      assign matched_variant = variant
+       break
+    endif
+   endfor
+-%}
+
+
+{%- liquid
+  assign swatch_value = null
+    if matched_variant and matched_variant.image
+    assign image_url = matched_variant.image | image_url: width: 200
+    assign swatch_value = 'url(' | append: image_url | append: ')'
+  elsif swatch.image
+    assign image_url = swatch.image | image_url: width: 50
+    assign swatch_value = 'url(' | append: image_url | append: ')'
+    assign swatch_focal_point = swatch.image.presentation.focal_point
+  elsif swatch.color
+    assign swatch_value = 'rgb(' | append: swatch.color.rgb | append: ')'
+  endif
+-%}
+<div class="varient_cont">
+{% assign saveamount = matched_variant.compare_at_price|minus: matched_variant.price %}
+{% assign discount = saveamount|times :100 | divided_by:matched_variant.compare_at_price  %}
+<div class="badge_disOff">{{ discount }}% OFF</div>
+<span
+  {% if swatch_value %}
+    class="swatch{% if shape == 'square' %} swatch--square{% endif %}"
+    style="--swatch--background: {{ swatch_value }}; {% if swatch_focal_point %} --swatch-focal-point: {{ swatch_focal_point }};{% endif %}"
+  {% else %}
+    class="swatch swatch--unavailable{% if shape == 'square' %} swatch--square{% endif %}"
+  {% endif %}
+></span>
+
+{{ matched_variant.title }}
+<div class="card-compare-price">{{ matched_variant.compare_at_price | money}}</div>
+<div class="card-compare-price">{{ matched_variant.price | money}}</div>
+ 
+<div class="save_badge">save {{ saveamount | money }}</span></div>
+</div>
+
+<style>
+  .varient_cont{
+    width:100px;
+    border:1px solid black;
+    display:flex;
+    flex-direction:column;
+    align-items: center;
+    padding:5px;
+  }
+  .swatch{
+    height:60px;
+    width:60px;
+    border:
+  }
+  .card-compare-price{
+      text-decoration: line-through;
+  }
+
+  
+  .save_badge,.badge_disOff{
+    background: black;
+    color: white;
+    padding: 5px;
+    margin: 0;
+    text-align: center;
+    font-size:10px;
+    
+  }
+  .swatch-input__input:checked+.swatch-input__label .varient_cont{
+    background:antiquewhite;
+  }
+   .badge_disOff{
+     width:100%;
+     margin-bottom:5px;
+     font-size:7px;
+     border-radius:20px;
+     width:50%;
+     position:relative;
+     left:25px;
+     top:-3px;
+   }
+   .card-compare-price{
+   font-size:10px;
+  }
+   
+</style>

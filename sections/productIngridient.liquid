@@ -1,0 +1,225 @@
+<div class="page-width main_contpg">
+  {% assign product_ing = product.metafields.custom.product_ingridient.value %}
+
+  <!-- DESKTOP -->
+  <div class="desktop">
+    <div class="list_container">
+      <div class="list_sub_con">
+        {% for data in product_ing %}
+          <div class="ingr_name">
+            {% if data.image %}
+              <img src="{{ data.image | image_url: width: 60 }}" alt="{{ data.title }}">
+            {% endif %}
+            <div>{{ data.title }}</div>
+            <div class="icon_pg">
+              <i class="ri-arrow-right-s-line"></i>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="data_container">
+      {% for data in product_ing %}
+        <div class="content_pr">
+          <h2>{{ data.heading }}</h2>
+          {{ data.content }}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="mobile_screen">
+    {% for data in product_ing %}
+      <div class="ingr_name">
+        {% if data.image %}
+          <img src="{{ data.image | image_url: width: 60 }}" alt="{{ data.title }}">
+        {% endif %}
+        <div>{{ data.title }}</div>
+        <div class="icon_pg">
+          <i class="ri-arrow-right-s-line"></i>
+        </div>
+      </div>
+
+      <div class="content_pr">
+        <h2>{{ data.heading }}</h2>
+        {{ data.content }}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+
+
+
+
+
+{% schema %}
+{
+  "name": "Product Ingridient",
+  "presets": [
+    {
+      "name":"product Ingridient"
+    }
+  ]
+
+}
+{% endschema %}
+<style>
+.main_contpg * {
+  box-sizing: border-box;
+}
+.main_contpg,.desktop{
+  display: flex;
+  gap: 32px;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: stretch;
+  border-radius: 30px;
+}
+
+.list_container {
+  width: 30%;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.list_sub_con {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ingr_name {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: background 0.3s, color 0.3s;
+}
+.ingr_name img{
+  height:30px;
+  width:30px;
+  border-radius:5px;
+  border:1px solid black;
+}
+
+.ingr_name:hover {
+  background: #f5f7f6;
+}
+
+.ingr_nameactive {
+  background: #eef7f2;
+  color: #1a7f5a;
+}
+
+.icon_pg {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+.ingr_nameactive .icon_pg {
+  transform: rotate(90deg);
+}
+.data_container {
+  width: 70%;
+  background: #fff;
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.content_pr {
+  display: none;
+}
+
+.content_pr.active {
+  display: block;
+}
+
+.content_pr h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: #111;
+}
+
+.content_pr p {
+  line-height: 1.6;
+  color: #555;
+}
+.mobile_screen{
+display:none;
+} 
+
+@media (max-width: 1024px) {
+  .main_contpg {
+    flex-direction: column;
+  }
+
+  .list_container,
+  .data_container {
+    width: 100%;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 640px) {
+  .ingr_name {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .data_container {
+    padding: 20px;
+  }
+
+  .content_pr h2 {
+    font-size: 18px;
+  }
+  
+}
+@media(max-width:769px){
+      .mobile_screen{
+        display:block;
+    }
+    .desktop{
+     display:none
+    }
+   }
+
+</style>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded',()=>{
+    
+    const lists=document.querySelectorAll('.ingr_name');
+    const contents=document.querySelectorAll('.content_pr');
+    const icon_pgs=document.querySelectorAll('.icon_pg');
+    lists[0].classList.add('ingr_nameactive');
+    contents[0].style.display='block';
+    icon_pgs[0].style.transform='rotate(0deg)';
+
+    lists.forEach((l,lid)=>{
+        l.addEventListener('click',()=>{
+            let Isopen=l.classList.contains('ingr_nameactive');
+            contents.forEach((c)=>c.style.display='none');
+            lists.forEach((l)=> l.classList.remove('ingr_nameactive')); 
+            icon_pgs.forEach((c)=> c.style.transform='rotate(90deg)');
+              if(!Isopen){
+                l.classList.add('ingr_nameactive');
+                icon_pgs[lid].style.transform='rotate(0deg)';
+                 contents[lid].style.display='block'
+               }
+            
+        })
+    })
+    })
+</script>

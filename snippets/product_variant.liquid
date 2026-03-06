@@ -1,0 +1,66 @@
+ <div class="variant-wrapper">
+  {% for option in product.options_with_values %}
+
+    {% if option.name == 'Color' %}
+      <div class="variant-group">
+        {% for value in option.values %}
+          <button
+            type="button"
+            class="variant-pill"
+            data-option="{{ option.name }}"
+            data-value="{{ value }}">
+            {{ value }}
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    
+    {% if option.name == 'Size' %}
+      <div class="variant-group">
+        {% for value in option.values %}
+          <button
+            type="button"
+            class="variant-pill"
+            data-option="{{ option.name }}"
+            data-value="{{ value }}">
+            {{ value }}
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  {% endfor %}
+</div>
+
+<style>
+.variant-group {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.variant-pill {
+  padding: 8px 14px;
+  border: 1px solid #d1d1d1;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.variant-pill:hover {
+  border-color: #333;
+}
+
+.variant-pill.active {
+  background: #4a4a4a;
+  color: #fff;
+  border-color: #4a4a4a;
+}
+
+</style> 
+
+            {% comment %} {% render 'product-variant-options', product: product, block: block, product_form_id: product_form_id %}  {% endcomment %}

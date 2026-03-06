@@ -1,0 +1,313 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custome_homebanner_J6QBNh": {
+      "type": "customeHomebanner",
+      "blocks": {
+        "product_XGikXP": {
+          "type": "product",
+          "settings": {
+            "product_id": "shopping-bag",
+            "image_id": "shopify://shop_images/bag4.jpg"
+          }
+        },
+        "product_wBJzjD": {
+          "type": "product",
+          "settings": {
+            "product_id": "s",
+            "image_id": "shopify://shop_images/bag3.jpg"
+          }
+        },
+        "product_xfCd76": {
+          "type": "product",
+          "settings": {
+            "product_id": "shoping",
+            "image_id": "shopify://shop_images/bag2.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "product_XGikXP",
+        "product_wBJzjD",
+        "product_xfCd76"
+      ],
+      "name": "Banner Slidr",
+      "settings": {}
+    },
+    "multitab_featured_collection_BGRAmz": {
+      "type": "multitabFeaturedCollection",
+      "blocks": {
+        "collection_aY43Yt": {
+          "type": "collection",
+          "settings": {
+            "collection_name_id": "Watch",
+            "collection_id": "watch"
+          }
+        },
+        "collection_XR4prf": {
+          "type": "collection",
+          "settings": {
+            "collection_name_id": "shirts",
+            "collection_id": "shirt"
+          }
+        },
+        "collection_ntNxMY": {
+          "type": "collection",
+          "settings": {
+            "collection_name_id": "shoes",
+            "collection_id": "shoes"
+          }
+        }
+      },
+      "block_order": [
+        "collection_aY43Yt",
+        "collection_XR4prf",
+        "collection_ntNxMY"
+      ],
+      "name": "multitab collection",
+      "settings": {}
+    },
+    "custom_liquid_RVhC67": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "{% render 'sliderproduct' %}",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Browse our latest products",
+            "heading_size": "h0"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop all",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "button"
+      ],
+      "settings": {
+        "image_overlay_opacity": 40,
+        "image_height": "large",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "shirt",
+        "products_to_show": 8,
+        "picker_type": "swatch",
+        "title": "Featured products",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 44,
+        "padding_bottom": 36
+      }
+    },
+    "custom_card_pRBNFq": {
+      "type": "customCard",
+      "name": "Custom card",
+      "settings": {
+        "collection_idd": "watch",
+        "quick_add": "standard",
+        "numbers_product": 4,
+        "mobile_numbers_product": 2,
+        "tab_numbers_product": 3,
+        "autoplay": false,
+        "infinite": false
+      }
+    },
+    "featured_collection_kQJ8WG": {
+      "type": "featured-collection",
+      "disabled": true,
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "collection": "shirt",
+        "products_to_show": 4,
+        "picker_type": "button",
+        "title": "Featured collection",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "custom_product_card_cart_gWYkE3": {
+      "type": "customProductCardCart",
+      "disabled": true,
+      "name": "Cart",
+      "settings": {
+        "colle_id": "shirt"
+      }
+    },
+    "latest_card_wPh8Xw": {
+      "type": "latestCard",
+      "name": "Latest card",
+      "settings": {
+        "product_lc_id": [
+          "apple-cider-vinegar-with-mother-garcinia-cambogia",
+          "anacard",
+          "banana",
+          "edge-pixa-9",
+          "natrol-melatonin-7-mg-120-tabs-copy-copy",
+          "perfume-2",
+          "perfume-1",
+          "perfume",
+          "perfumes-2",
+          "perfumes-1",
+          "perfumes"
+        ]
+      }
+    },
+    "styled_slider_UdTQBW": {
+      "type": "StyledSlider",
+      "name": "styled slider",
+      "settings": {
+        "collection_id": "shirt"
+      }
+    },
+    "animated_slider_R3VeQC": {
+      "type": "AnimatedSlider",
+      "blocks": {
+        "slide_DVeUEt": {
+          "type": "slide",
+          "settings": {
+            "slide_img_left": "shopify://shop_images/c5da89767d5775af3689b19d53bcf5024b72f70d_8027fb32-5623-487a-a3b3-5f672e6b0e24.png",
+            "slide_img2_left": "shopify://shop_images/model-in-sunglasses-and-summer-clothes.jpg",
+            "slide_imgcenter": "shopify://shop_images/Playful_mint-eyed_fun.png",
+            "slide_img1_right": "shopify://shop_images/30d724e11118ef6fe76f0dee29380579ae4a88c3.jpg",
+            "slide_img2_right": "shopify://shop_images/de6a9ae07747f716e0be1a61a954cbc8cbf17d2a.jpg",
+            "slide_heading": "Timeless Fashion, Modern Beauty",
+            "slide_para": "Discover curated styles that blend sophistication with everyday comfort. From statement pieces to subtle essentials, redefine your wardrobe with confidence and grace."
+          }
+        },
+        "slide_Jdx6R4": {
+          "type": "slide",
+          "settings": {
+            "slide_img_left": "shopify://shop_images/c5da89767d5775af3689b19d53bcf5024b72f70d_8027fb32-5623-487a-a3b3-5f672e6b0e24.png",
+            "slide_img2_left": "shopify://shop_images/model-in-sunglasses-and-summer-clothes.jpg",
+            "slide_imgcenter": "shopify://shop_images/Playful_mint-eyed_fun.png",
+            "slide_img1_right": "shopify://shop_images/30d724e11118ef6fe76f0dee29380579ae4a88c3.jpg",
+            "slide_img2_right": "shopify://shop_images/de6a9ae07747f716e0be1a61a954cbc8cbf17d2a.jpg",
+            "slide_heading": "Timeless Fashion, Modern Beauty",
+            "slide_para": "Discover curated styles that blend sophistication with everyday comfort. From statement pieces to subtle essentials, redefine your wardrobe with confidence and grace."
+          }
+        },
+        "slide_xwkewY": {
+          "type": "slide",
+          "settings": {
+            "slide_img_left": "shopify://shop_images/c5da89767d5775af3689b19d53bcf5024b72f70d_8027fb32-5623-487a-a3b3-5f672e6b0e24.png",
+            "slide_img2_left": "shopify://shop_images/model-in-sunglasses-and-summer-clothes.jpg",
+            "slide_imgcenter": "shopify://shop_images/Playful_mint-eyed_fun.png",
+            "slide_img1_right": "shopify://shop_images/30d724e11118ef6fe76f0dee29380579ae4a88c3.jpg",
+            "slide_img2_right": "shopify://shop_images/de6a9ae07747f716e0be1a61a954cbc8cbf17d2a.jpg",
+            "slide_heading": "Timeless Fashion, Modern Beauty",
+            "slide_para": "Discover curated styles that blend sophistication with everyday comfort. From statement pieces to subtle essentials, redefine your wardrobe with confidence and grace."
+          }
+        }
+      },
+      "block_order": [
+        "slide_DVeUEt",
+        "slide_Jdx6R4",
+        "slide_xwkewY"
+      ],
+      "name": "Animation slider",
+      "settings": {}
+    },
+    "product_api_DjMKUm": {
+      "type": "product-API",
+      "name": "Product API",
+      "settings": {}
+    },
+    "custom_liquid_6n9VWy": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "{{ customer.first_name }}\n{{ customer.birth }}\n{{ customer.email }}\n{{ customer.tags }}",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "custome_homebanner_J6QBNh",
+    "multitab_featured_collection_BGRAmz",
+    "custom_liquid_RVhC67",
+    "image_banner",
+    "featured_collection",
+    "custom_card_pRBNFq",
+    "featured_collection_kQJ8WG",
+    "custom_product_card_cart_gWYkE3",
+    "latest_card_wPh8Xw",
+    "styled_slider_UdTQBW",
+    "animated_slider_R3VeQC",
+    "product_api_DjMKUm",
+    "custom_liquid_6n9VWy"
+  ]
+}

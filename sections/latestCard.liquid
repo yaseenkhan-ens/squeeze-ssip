@@ -1,0 +1,101 @@
+<div class="page-width">
+  <div class="card-wrapperlc">
+    {% assign prds_data = section.settings.product_lc_id %}
+
+    {% for prd_data in prds_data %}
+        
+      <div class="card-itemlc">
+        
+        <div class="product-video">
+         {{ prd_data.metafields.custom.product_video.value | video_tag: controls: false, autoplay: true, loop: true, muted: true  }}  
+        </div>
+
+        {% render 'card-product',
+          card_product: prd_data,
+          media_aspect_ratio: section.settings.image_ratio,
+          image_shape: section.settings.image_shape,
+          show_secondary_image: section.settings.show_secondary_image,
+          show_vendor: section.settings.show_vendor,
+          show_rating: section.settings.show_rating,
+          lazy_load: lazy_load,
+          skip_styles: skip_card_product_styles,
+          quick_add: 'standard',
+          section_id: section.id
+        %} 
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% comment %}card__media media  {% endcomment %}
+<script>
+    document.addEventListener('DOMContentLoaded',()=>{
+       cont lccards=document.querySelectorAll('card-itemlc');
+       lccards.forEach((card)=>{
+        card.addEventListener('hover',()=>{
+          card.createElement('div').classList.add('videolc').createElement('h1').textContent='hiii'
+        })
+    })
+
+    
+    })
+</script>
+<style>
+.card-wrapperlc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card-itemlc {
+  flex: 1 1 250px;
+  max-width: 300px;
+  position:relative
+}
+.card-itemlc:hover {
+  transform: translateY(-4px);
+  transition: 0.3s ease;
+}
+
+.product-video {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f7f7f7;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  left: 0;
+  display:none;
+}
+
+.product-video video {
+  width: 100%;
+  height: 250px;
+  display: block;
+  object-fit: cover;
+}
+.card-itemlc:hover .product-video{
+   display:block
+} 
+
+</style>
+{% schema %}
+  {
+    "name": "card",
+    "settings": [
+        {
+          "type": "product_list",
+          "id": "product_lc_id",
+          "label": "Product"
+        }
+    ],
+   "presets": [
+    {
+     "name": "Latest card"
+    }
+   ]
+  }
+{% endschema %}

@@ -1,0 +1,124 @@
+{% comment %} 
+  Liquid is a server side template language which is used to create dynamic web pages and it is develope by shopify .
+  shopify themes are build using liquid css and js ajx,
+  liquid looks like html but is not html, it support shopify objects(that contain shopify data for example product,page,colllection)
+  and tags which perfome logical operation.  
+  
+
+  Layout Template section snippert.
+  
+  liquid file run on shopify server once it compile it devliver to brower 
+
+  {{  }}  display object 
+  {%  %}  logical tags operation
+{% endcomment %}
+
+{{ product.price | money }}
+{{ product.title | upcase }}
+{{ product.title | downcase }}
+{{ product.title | capitalize }}
+
+{{ product.description | strip_html }}
+{{ product.description | truncate: 100 }}
+
+{{ product.tags | join: ',' }}
+{{ product.tags | split: ',' }}
+
+{{ "hello world" | replace: "world", "Shopify" }}
+{{ product.price | money }}
+<!-- $10.00 -->
+
+{{ product.price | money_without_trailing_zeros }}
+<!-- $10 -->
+
+{{ product.price | money_with_currency }}
+<!-- $10.00 USD -->
+
+{{ product.compare_at_price | money }}
+
+
+
+{{ product.title | upcase }}
+{{ product.title | downcase }}
+{{ product.title | capitalize }}
+{{ product.title | escape }}
+<!-- Escapes HTML -->
+
+{{ product.description | strip_html }}
+<!-- Removes HTML tags -->
+
+{{ product.description | truncate: 100 }}
+{{ product.description | truncatewords: 20 }}
+
+{{ "hello-world" | replace: "-", " " }}
+{{ "hello world" | handleize }}
+
+<!-- hello-world -->
+
+{{ product.title | remove: "Sale" }}
+{{ product.title | prepend: "Buy " }}
+{{ product.title | append: " Now" }}
+
+{{ product.title | default: "No title" }}
+
+
+
+{{ product.tags | join: ", " }}
+{{ product.tags | size }}
+{{ product.tags | first }}
+{{ product.tags | last }}
+
+{% assign sorted_products = collection.products | sort: 'price' %}
+{% assign shoes = collection.products | where: "type", "Shoes" %}
+{% assign available_products = collection.products | where: "available", true %}
+
+
+
+{{ product.featured_image | img_url: 'medium' }}
+
+{{ product.featured_image | img_url: '500x500' }}
+
+{{ product.featured_image | image_url: width: 600 }}
+
+{{ product.featured_image | image_tag }}
+
+{{ product.featured_image | image_tag: loading: 'lazy' }}
+
+
+
+
+
+{{ product.price | times: 2 }}
+
+{{ product.price | divided_by: 2 }}
+
+{{ product.price | minus: 500 }}
+
+{{ product.price | plus: 1000 }}
+
+{{ 5 | modulo: 2 }}
+
+
+{{ product.price | times: 2 }}
+
+{{ product.price | divided_by: 2 }}
+
+{{ product.price | minus: 500 }}
+
+{{ product.price | plus: 1000 }}
+
+{{ 5 | modulo: 2 }}
+
+
+{% schema %}
+   {
+    "name": "practise",
+    "settings": [
+        {
+          "type": "product",
+          "id": "product_id",
+          "label": "Product" 
+        }
+    ]
+   }
+{% endschema %}

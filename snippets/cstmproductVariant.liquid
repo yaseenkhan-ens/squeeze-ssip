@@ -1,0 +1,254 @@
+{% comment %} 
+<div>
+{% for i in (1..3) %}
+<div class="combo" data-index="{{ i }}">
+
+  <label>Color {{ i }}</label>
+  {% for option in product.options_with_values %}
+    {% if option.name == 'Color' %}
+      <select class="color-select">
+        <option value="">Select</option>
+        {% for value in option.values %}
+          <option value="{{ value }}">{{ value }}</option>
+        {% endfor %}
+      </select>
+    {% endif %}
+  {% endfor %}
+
+  <label>Size {{ i }}</label>
+  {% for option in product.options_with_values %}
+    {% if option.name == 'Size' %}
+      <select class="size-select">
+        <option value="">Select</option>
+        {% for value in option.values %}
+          <option value="{{ value }}">{{ value }}</option>
+        {% endfor %}
+      </select>
+    {% endif %}
+  {% endfor %}
+
+  <input type="hidden" class="variant-id">
+
+</div>
+{% endfor %}
+</div>
+
+<script>
+
+document.querySelectorAll(".combo").forEach(combo => {
+
+  const color = combo.querySelector(".color-select");
+  const size = combo.querySelector(".size-select");
+  const variantInput = combo.querySelector(".variant-id");
+
+  function findVariant(){
+
+    const selectedColor = color.value;
+    const selectedSize = size.value;
+
+    const matchedVariant = variants.find(v =>
+      v.option1 === selectedColor &&
+      v.option2 === selectedSize
+    );
+
+    if(matchedVariant){
+      variantInput.value = matchedVariant.id;
+      console.log("Variant ID:", matchedVariant.id);
+    } else {
+      variantInput.value = "";
+    }
+
+  }
+
+  color.addEventListener("change", findVariant);
+  size.addEventListener("change", findVariant);
+
+});
+
+</script>
+<style>
+.combo-wrapper{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  max-width:400px;
+}
+
+.combo{
+  border:1px solid #e5e5e5;
+  padding:15px;
+  border-radius:8px;
+  background:#fafafa;
+}
+
+.combo-title{
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.select-group{
+  display:flex;
+  gap:10px;
+}
+
+.select-group select{
+  width:100%;
+  padding:8px 10px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  font-size:14px;
+  background:white;
+  cursor:pointer;
+}
+
+.select-group select:focus{
+  outline:none;
+  border-color:#000;
+}
+</style> {% endcomment %}
+<style>
+.combo-wrapper{
+  max-width:500px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.combo{
+  border:1px solid #e5e5e5;
+  padding:15px;
+  border-radius:8px;
+  background:#fafafa;
+}
+
+.combo-title{
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.select-group{
+  display:flex;
+  gap:10px;
+}
+
+.select-group select{
+  width:100%;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+</style>
+
+
+<div class="combo-wrapper">
+
+{% for i in (1..3) %}
+<div class="combo">
+
+  <div class="combo-title">Combo {{ i }}</div>
+
+  <div class="select-group">
+
+    {% for option in product.options_with_values %}
+      {% if option.name == 'Color' %}
+        <select class="color-select">
+          <option value="">Select Color</option>
+          {% for value in option.values %}
+            <option value="{{ value }}">{{ value }}</option>
+          {% endfor %}
+        </select>
+      {% endif %}
+    {% endfor %}
+
+    {% for option in product.options_with_values %}
+      {% if option.name == 'Size' %}
+        <select class="size-select">
+          <option value="">Select Size</option>
+          {% for value in option.values %}
+            <option value="{{ value }}">{{ value }}</option>
+          {% endfor %}
+        </select>
+      {% endif %}
+    {% endfor %}
+
+  </div>
+
+  <input type="hidden" class="variant-id">
+
+</div>
+{% endfor %}
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  const variants = {{ product.variants | json }};
+  const combos = document.querySelectorAll(".combo");
+  const shopifyInput = document.querySelector('.product-variant-id')
+  combos.forEach(combo => {
+
+    const colorSelect = combo.querySelector(".color-select");
+    const sizeSelect = combo.querySelector(".size-select");
+    const variantInput = combo.querySelector(".variant-id");
+    function findVariant(){
+
+      const selectedColor = colorSelect.value;
+      const selectedSize = sizeSelect.value;
+
+      const matchedVariant = variants.find(variant => {
+        return variant.options.includes(selectedColor) &&
+               variant.options.includes(selectedSize);
+      });
+
+      if(matchedVariant){
+        variantInput.value = matchedVariant.id;
+        console.log("Variant Found:", matchedVariant.id);
+      }else{
+        variantInput.value = "";
+        console.log("Variant not found");
+      }
+
+    }
+
+    colorSelect.addEventListener("change", findVariant);
+    sizeSelect.addEventListener("change", findVariant);
+  });
+
+
+  document.querySelector(".product-form__buttons button").addEventListener("click", function(){
+    const items = [];
+    document.querySelectorAll(".variant-id").forEach(input => {33
+      if(input.value){
+        items.push({
+          id: Number(input.value),
+          quantity: 1
+        });
+      }
+       console.log(items.toString())
+    });
+    shopifyInput.value = items[0].id;
+    if(items.length === 0){
+      alert("Please select variants");
+      return;
+    }
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ items: items })
+    })
+    .then(res => res.json())
+    .then(data => {
+     console.log("Added to cart:", data);
+   //  window.location.href = "/cart";
+    })
+    .catch(err => console.error(err));
+
+  });
+
+});
+
+</script>

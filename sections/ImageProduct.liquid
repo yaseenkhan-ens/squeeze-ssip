@@ -1,0 +1,104 @@
+<div class="main_con  page-width">
+        {% assign page_data = page.metafields.custom.image_product.value %}
+        {% assign  product_data = all_products[page_data.product] %}
+
+    <h1>{{ page_data.title }}</h1>
+   <div class="main_page">
+    <div class="image_box">
+        <img src="{{ page_data.image | image_url: width: 800 }}">
+    </div>
+
+    <div class="product_cont_card">
+
+          {% render 'card-product',
+                    card_product: product_data,
+                    media_aspect_ratio: section.settings.image_ratio,
+                    image_shape: section.settings.image_shape,
+                    show_secondary_image: section.settings.show_secondary_image,
+                    show_vendor: section.settings.show_vendor,
+                    show_rating: section.settings.show_rating,
+                    lazy_load: lazy_load,
+                    skip_styles: skip_card_product_styles,
+                    quick_add: section.settings.quick_add,
+                    quick_add: 'standard',
+                    section_id: section.id
+          %}
+     </div>
+   </div>
+      {% comment %} <a href="{{ page_data.url }}" class="button btn_visit">
+      Visit
+      </a> {% endcomment %}
+      {% assign data = page_data.add_link.value %}
+        <a href="{{ data.url }}" class="button btn_visit">
+      {{ data.text }}
+      </a>
+</div>
+
+{% schema %}
+   
+  {
+    "name":"product image",
+
+    "presets": [
+        {
+        "name": "Product Image"
+        }
+    ]
+  }
+
+{% endschema %}
+
+<style>
+
+ .main_con{
+  padding: 40px 20px;
+ }
+
+ .main_con h1{
+  margin-bottom:40px;
+ }
+ .main_page{
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  justify-content: center;
+  }
+ .image_box,
+ .product_cont_card {
+  width: 50%;
+ }
+
+.image_box img {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+}
+
+.btn_visit {
+  margin: 40px auto 0;
+  padding: 12px 28px;
+  width: fit-content;
+  text-align:center
+
+}
+
+
+.main_con .btn_visit {
+  display: block;
+  width: fit-content;
+}
+
+@media (max-width: 768px) {
+  .main_page {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .image_box,
+  .product_cont_card {
+    width: 100%;
+  }
+}
+
+
+</style>

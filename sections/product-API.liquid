@@ -1,0 +1,172 @@
+<div class="maincon_product_container page-width">
+  <div class="cards_cont"></div>
+</div>
+<style>
+  .pcard {
+    width: 300px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin: 15px;
+    max-height: fit-content;
+  }
+
+  .imgbox img {
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .tag {
+    background: #eee;
+    padding: 4px 8px;
+    margin: 3px;
+    display: inline-block;
+    border-radius: 5px;
+  }
+  .cards_cont{
+   display:grid;
+   grid-template-columns:1fr 1fr 1fr ;
+  }
+.product-info {
+  position:relative;
+  margin-top: 15px;
+  padding: 12px;
+  background: #f9fafc;
+  border-radius: 10px;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: #555;
+  transition:.9s;
+  cursor:pointer
+
+
+}
+
+.product-info span {
+  font-weight: 600;
+  color: #222;
+}
+
+.product-info p {
+  margin: 0;
+  display: flex;
+  gap:5px;
+}
+
+.product-info p:nth-child(3) {
+  color: #2c7be5;
+  font-weight: 600;
+}
+
+.product-info p:nth-child(5) {
+  color: #f59e0b;
+}
+.infoDiv{
+ display:none;
+
+}
+.infoDiv.active{
+ display:block;
+}
+.moreInfo{
+  position:absolute;
+  right:10px;
+  top:5px;
+}
+.moreInfo.active{
+  transform:rotate(135deg)
+}
+
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cardsCont = document.querySelector('.cards_cont');
+    
+    function createCard(product) {
+      const card = document.createElement('div');
+      card.classList.add('pcard');
+
+      card.innerHTML = `
+      <div class="imgbox">
+        <img src="${product.thumbnail}" alt="${product.title}">
+      </div>
+
+    <h2>${product.title}</h2>
+
+    <p class="description">
+      ${product.description}
+    </p>
+
+    <div class="product-info">
+    <span class="moreInfo">+</span>
+    <div class="infoDiv">
+    <p><span>Brand:</span> ${product.brand}</p>
+    <p><span>Category:</span> ${product.category}</p>
+
+    <p><span>Price:</span> $${product.price}</p>
+    <p><span>Discount:</span> ${product.discountPercentage}%</p>
+
+    <p><span>Rating:</span> ⭐ ${product.rating}</p>
+    <p><span>Stock:</span> ${product.stock}</p>
+
+    <p><span>Status:</span> ${product.availabilityStatus}</p>
+    <p><span>Warranty:</span> ${product.warrantyInformation}</p>
+
+    <p><span>Shipping:</span> ${product.shippingInformation}</p>
+    <p><span>Return:</span> ${product.returnPolicy}</p>
+
+    <p><span>Min Order:</span> ${product.minimumOrderQuantity}</p>
+    </div>
+</div>
+    <div class="tags">
+      ${product.tags.map((tag) => `<span class="tag">${tag}</span>`).join('')}
+    </div>`
+      cardsCont.appendChild(card);
+    }
+
+    document.addEventListener('click',(e)=>{
+      const InfoCard=e.target.closest('.product-info');
+      if(!InfoCard) returnss
+      const icon=InfoCard.querySelector('.moreInfo');
+      const infoDiv=InfoCard.querySelector('.infoDiv');
+      if(!infoDiv.classList.contains('active')){
+             infoDiv.classList.add('active');
+             icon.classList.add('active');
+      }
+      else{
+        infoDiv.classList.remove('active');
+        icon.classList.remove('active');
+      }
+
+    });
+
+    async function callAPI() {
+      try {
+        const response = await fetch('https://dummyjson.com/products');
+        const data = await response.json();
+        if (!response) {
+          throw new Error('something went wrong ');
+        }
+        //console.log(data.products)
+        data.products.forEach((product) => {
+          createCard(product);
+        });
+      } catch (err){
+        console.log('error', err);
+      }
+    }
+    
+    callAPI();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "presets": [
+    {
+      "name": "Product API"
+    }
+  ]
+}
+{% endschema %}

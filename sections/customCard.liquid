@@ -1,0 +1,184 @@
+<div class="card_container_cstm page-width">
+  {% for product_data in collections[section.settings.collection_idd].products %}
+    <div class="product-slide-cstm">
+      {% render 'card-product',
+        card_product: product_data,
+        media_aspect_ratio: section.settings.image_ratio,
+        image_shape: section.settings.image_shape,
+        show_secondary_image: section.settings.show_secondary_image,
+        show_vendor: section.settings.show_vendor,
+        show_rating: section.settings.show_rating,
+        lazy_load: lazy_load,
+        skip_styles: skip_card_product_styles,
+        quick_add: section.settings.quick_add,
+        section_id: section.id
+      %}
+    </div>
+  {% endfor %}
+
+</div>
+
+<style>
+ 
+  
+   .card_container_cstm{
+    width: 100%;
+    display:flex;
+    }  
+
+    .product-slide-cstm{
+     width:100%;
+     margin:10px;
+    }
+
+    .card_container_cstmc .slick-prev,.slick-next{
+    }
+
+  .card_container_cstm .slick-next,.card_container_cstm .slick-prev {
+    right: 25px;
+    height: 30px;
+    width: 30px;
+    border-radius: 50%;
+    border: 1px solid black;
+    color: white;
+    background:white;
+    position:absolute;
+  }
+
+  .card_container_cstm  .slick-prev{
+    left:15px;
+    z-index:5
+  } 
+
+  .card_container_cstm .slick-arrow{
+  background-color:black; 
+  color:transparent;
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size:22px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  line-height:1;
+  padding:12px 10px;
+  }
+</style>
+
+<script defer>
+  
+  document.addEventListener("DOMContentLoaded", function () {
+    $('.card_container_cstm').slick({
+      slidesToShow:{{ section.settings.numbers_product }},       
+      slidesToScroll: 1,
+      arrows: true,
+      dots: false,
+      Autoplay: {{ section.settings.autoplay }},
+      infinite:  {{ section.settings.infinite}},
+      speed:100,
+      responsive: [
+        {
+          breakpoint: 1024,  
+          settings: {
+            slidesToShow: {{ section.settings.tab_numbers_product }}
+          }
+        },
+        {
+          breakpoint: 768,   
+          settings: {
+            slidesToShow: {{ section.settings.mobile_numbers_product }}
+          }
+        }
+      ]
+    });
+  });
+
+
+</script> 
+
+
+
+{% schema %}
+{
+  "name": "cst-section",
+  "class": "section",
+  "settings": [
+
+    {
+      "type": "collection",
+      "id": "collection_idd",
+      "label": "Add collection"
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "default": "none",
+      "label": "t:sections.main-collection-product-grid.settings.quick_add.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_1"
+        },
+        {
+          "value": "standard",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_2"
+        },
+        {
+          "value": "bulk",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_3"
+        }
+      ]
+    },  
+    {
+     "type": "range",
+     "id": "numbers_product",
+     "min": 4,
+     "max": 8,
+     "step": 2,
+     "default": 4,
+     "unit": "max",
+     "label": "Number of products"
+   },
+   {
+     "type": "range",
+     "id": "mobile_numbers_product",
+     "min": 1,
+     "max": 3,
+     "step": 1,
+     "default": 1,
+     "unit": "max",
+     "label": " Mobile Number of products"
+   },
+   {
+     "type": "range",
+     "id": "tab_numbers_product",
+     "min": 2,
+     "max": 4,
+     "step": 1,
+     "default": 2,
+     "unit": "max",
+     "label": "Tab Number of products"
+   },
+  
+   {
+     "type": "checkbox",
+     "id": "autoplay",
+     "label": "AutoPlay",
+     "default":false
+   },
+   {
+     "type": "checkbox",
+     "id": "infinite",
+     "label": "Infinite",
+     "default":false
+   }
+  ],
+  "presets": [
+    {
+     "name": "Custom card"
+    }
+   ]
+}
+{% endschema %}

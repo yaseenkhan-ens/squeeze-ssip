@@ -1,0 +1,203 @@
+<div class="main_multitab page-width">
+<div class="tab_contain">
+        {% for block in section.blocks %}
+            <div class="tab_link"><h2>{{ block.settings.collection_name_id }}</h2></div>
+         {% endfor %}   
+     </div>
+
+     <div class="tab_page">
+        {% for block in section.blocks %}
+            {% assign collection_info = collections[block.settings.collection_id].products %}
+            <div class="product_tab_container">   
+            {% for product_data in collection_info %}
+              <div>
+                 {% render 'card-product',
+                    card_product: product_data,
+                    media_aspect_ratio: section.settings.image_ratio,
+                    image_shape: section.settings.image_shape,
+                    show_secondary_image: section.settings.show_secondary_image,
+                    show_vendor: section.settings.show_vendor,
+                    show_rating: section.settings.show_rating,
+                    lazy_load: lazy_load,
+                    skip_styles: skip_card_product_styles,
+                    quick_add: 'standard',
+                    section_id: section.id
+                  %} 
+                </div>   
+            {% endfor %}
+              </div>    
+         {% endfor %}
+    </div>
+</div>
+
+<style>
+.main_multitab {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+}
+.tab_contain{
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  border-bottom: 2px solid #eee;
+}
+
+.tab_link {
+  cursor: pointer;
+  padding: 0.75rem 1.25rem;
+}
+.tab_link h2 {
+  font-size: 20px;
+  margin: 0;
+  color: #777;
+}
+
+.tab_link.active h2 {
+  color: #000;
+  border-bottom: 2px solid #000;
+}
+.tab_page{
+  width: 100%;
+}
+
+.product_tab_container {
+  display: none;
+  margin:10px;
+  animation: moving 0.4s ease forwards;
+  width:100%;
+  padding:30px;
+}
+
+.tab_page .product_tab_container.active {
+  display: flex;
+}
+.product_tab_container .slick-arrow {
+  background-color: black;
+  color: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  z-index: 10;
+}
+.product_tab_container .slick-arrow:hover{
+  background-color: black !important;
+
+}
+
+@keyframes moving{
+  0%{
+    transform:translateY(100px);
+    opacity:0.4
+  }
+  100%{
+    transform:translateY(0px);
+    opacity:1
+  }
+}
+@media (max-width: 768px) {
+  .tab_contain {
+    overflow-x: auto;
+  }
+}
+::-webkit-scrollbar{
+  display:none;
+}
+</style>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', () => {
+  
+  const tabs = document.querySelectorAll('.tab_link');
+  const contents = document.querySelectorAll('.product_tab_container');
+
+  
+  function initSlick(container) {
+    if (!$(container).hasClass('slick-initialized')) {
+      $(container).slick({
+        infinite: true,
+        slidesToShow: 4,
+        slidesToScroll: 2,
+        responsive:[
+         {
+          breakpoint:1024,
+          settings:{
+              slidesToShow:3
+          }
+         },
+         {
+          breakpoint:768,
+          settings:{
+              slidesToShow:2
+          }
+         }
+        ]
+      });
+    }
+  }
+
+  
+  function destroySlick(container) {
+    if ($(container).hasClass('slick-initialized')) {
+      $(container).slick('unslick');
+    }
+  }
+
+  tabs[0].classList.add('active');
+  contents[0].classList.add('active');
+  initSlick(contents[0]);
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+
+      tabs.forEach(t => t.classList.remove('active'));
+      contents.forEach(c => {
+        c.classList.remove('active');
+        destroySlick(c);
+      });
+  
+      tab.classList.add('active');
+      contents[index].classList.add('active');
+      initSlick(contents[index]);
+    });
+  });
+
+});
+</script>
+
+{% schema %}
+   {
+    "name": "Multitab ",
+    "blocks": [
+        {
+         "type": "collection",
+         "name":"add collection",
+         "settings": [
+            {
+              "type": "text",
+              "id":"collection_name_id",
+              "label": "Add name"
+            },
+            {
+              "type": "collection",
+              "id":"collection_id",
+              "label": "Add collection"
+            }
+         ]
+        
+        }
+    ],
+    "presets": [
+        {
+         "name": "multitab collection"
+        }
+    ]
+ 
+   }
+  
+{% endschema %}
+ 

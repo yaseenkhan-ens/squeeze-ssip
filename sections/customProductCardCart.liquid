@@ -1,0 +1,155 @@
+<div class="mmmmmain page-width">
+ {% for prodt_data in collections[section.settings.colle_id].products %}
+<div class="card_main">
+           <a class="pcard_link" href="{{ prodt_data.url }}">
+            <div class="pcard_imag_box">
+                    <img src="{{ prodt_data.featured_image | image_url: width:'600'}}" height="auto" width="auto" loading="lazy">
+            </div>
+            </a>
+            <div class="pcard_content_product">
+              <button 
+                 class="add-to-cart button"
+                 data-variant-id="{{ prodt_data.selected_or_first_available_variant.id }}">
+                Add to cart
+              </button>
+
+            </div>
+       </div>  
+{% endfor %}
+</div>
+<script>
+document.addEventListener("click", function (e) {
+  const button = e.target.closest(".add-to-cart");
+  if (!button) return;
+  e.preventDefault();
+  const variantId = button.dataset.variantId;
+  if (!variantId) return;
+  const cartDrawer = document.querySelector("cart-drawer");
+
+  fetch("/cart/add.js", {
+    method: "POST",
+    headers:{
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body:JSON.stringify({
+      id: variantId,
+      quantity:1,
+      sections: cartDrawer
+        ? cartDrawer.getSectionsToRender().map((section) => section.id)
+        : [],
+    }),
+    })
+    .then(async (res) => {
+      if (!res.ok) throw new Error("Add to cart failed");
+      const data = await res.json();
+      if (cartDrawer) {
+        cartDrawer.renderContents(data);
+        cartDrawer.classList.remove("is-empty");
+        cartDrawer.open();
+      }
+    })
+    
+    .catch((err) => {
+      console.error("Cart add error:", err);
+    });
+});
+</script>
+
+<style>
+    .mmmmmain{
+      display:flex;
+      width:100%;
+      overflow:scroll;
+    }
+  .pcard_link{
+    text-decoration:none;
+  }
+
+  .pcard_imag_box{
+    height:200px;
+    width:200px;
+    text-align:center;
+  }
+
+  .pcard_imag_box img{
+   width:100%;
+   height:100%;
+  }
+  
+  .card_main{
+    width:300px;
+    height:300px;
+    padding:10px;
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+  }
+  
+.pcard_content_product{
+   text-align:center;
+}
+.cd_add-to-cart-btn{
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  background: #111827;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.cd_modern-cart-form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+.cd_variant-select {
+  flex: 1;
+  padding: 12px 12px;
+  font-size: 14px;
+  border: 1px solid #e5e7eb;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.cd_variant-select:hover {
+  border-color: #c7c7c7;
+}
+.cd_variant-select:focus{
+  outline:none;
+  border-color: #111827;
+  box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.1);
+}
+
+.cd_variant-select{
+   transition:0.9s;
+}
+
+.cd_variant-select:hover{
+  background-color:black;
+  color:white;
+}
+
+
+</style>           
+{%  schema %}
+   {
+    "name": "Cart ",
+    "settings":[
+      {
+       "type": "collection",
+       "id": "colle_id",
+       "label": "Collection"
+      }
+    ],
+    "presets": [
+        {
+         "name": "Cart"
+        }
+    ]
+   }
+{% endschema %}

@@ -1,0 +1,192 @@
+<div class="banner-slider-wrapper">
+  <!-- Banner Images -->
+  <div class="banner-images">
+    {% for block in section.blocks %}
+      <div class="slider_image_banner">
+        <img src="{{ block.settings.image_id | image_url: width: 2000 }}">
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Product Thumbnails -->
+  <div class="product-slider">
+    {% for block in section.blocks %}
+      <div class="product_card_slider">
+        <img src="{{ block.settings.product_id.featured_image | image_url: width: 400 }}">
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+.banner-slider-wrapper {
+  position: relative;
+  width: 100%;
+}
+.banner-images {
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.slider_image_banner {
+  position: absolute;
+  inset: 0;
+  display: none;
+
+}
+.slider_image_banner img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Product thumbs */
+.product-slider{
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  padding: 12px; 
+  overflow-x: auto;
+}
+.product_card_slider {
+  width: 100px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border 0.3s;
+}
+.product_card_slider img {
+  width: 100%;
+  object-fit:cover;
+  height: -webkit-fill-available;
+}
+
+/* Active */
+.product_card_slider.active {
+  border-color: #000;
+}
+
+{% comment %} /* Responsive */
+.product-slider .slick-arrow {
+  height: 40px;
+  width: 40px;
+  background: black;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+/* Remove default icon */
+
+/* Prev button */
+.product-slider .slick-prev,.product-slider .slick-next{
+  position:absolute;
+}
+
+.product-slider .slick-prev {
+  left: 7%;
+  top: 95%;
+}
+
+/* Next button */
+.product-slider .slick-next {
+  right: 7%;
+  top: 95%;
+} {% endcomment %}
+
+@media (max-width: 768px) {
+  .banner-images {
+    height: 70vh;
+  }
+  .product_card_slider {
+    width: 90px;
+  }
+}
+
+</style>
+
+{% schema %}
+    {
+    "name": "Banner slider",
+    "settings": [
+        
+    ],
+    "blocks": [
+        {
+          "type": "product",
+          "name":"Slide",
+          "settings": [
+            {
+              "type": "product",
+              "id":"product_id",
+             "label":"Add Product"
+            },
+            {
+              "type": "image_picker",
+              "id":"image_id",
+             "label":"Image"
+            }
+          ]
+        
+        }
+    ],
+    "presets": [
+        {
+        "name": "Banner Slidr"
+        }
+    ]
+    }
+{% endschema %}
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+{% comment %} 
+  $(document).ready(function () {
+  $('.product-slider').slick({
+    centerMode: true,
+    centerPadding: '60px',
+    slidesToShow: 3,
+    arrows: true,
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          arrows: false,
+          centerMode: true,
+          centerPadding: '40px',
+          slidesToShow: 3
+        }
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          arrows: true,
+          centerMode: true,
+          centerPadding: '30px',
+          slidesToShow: 1
+        }
+      }
+    ]
+  });
+}); {% endcomment %}
+
+  const sliders = document.querySelectorAll('.slider_image_banner');
+  const prodCards = document.querySelectorAll('.product_card_slider');
+
+  // Initial state
+  sliders[0].style.display = 'block';
+  prodCards[0].classList.add('active');
+
+  prodCards.forEach((card, index) => {
+    card.addEventListener('click', () => {
+      sliders.forEach(slide => slide.style.display = 'none');
+      prodCards.forEach(c => c.classList.remove('active'));
+
+      sliders[index].style.display = 'block';
+      card.classList.add('active');
+    });
+  });
+});
+</script>
